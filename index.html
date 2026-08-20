@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Happy Birthday 🎂</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-family: Arial, sans-serif;
+
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #7b61ff);
+
+        position: relative;
+      }
+
+      /* Main Card */
+
+      .card {
+        width: 90%;
+        max-width: 650px;
+
+        padding: 45px 30px;
+
+        text-align: center;
+
+        background: rgba(255, 255, 255, 0.18);
+
+        backdrop-filter: blur(15px);
+
+        border: 1px solid rgba(255, 255, 255, 0.3);
+
+        border-radius: 30px;
+
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+
+        color: white;
+
+        position: relative;
+
+        z-index: 10;
+
+        animation: appear 1.5s ease;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Cake */
+
+      .cake {
+        font-size: 90px;
+
+        animation: cakeBounce 1.5s infinite;
+      }
+
+      @keyframes cakeBounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* Heading */
+
+      h1 {
+        font-size: 45px;
+
+        margin: 15px 0;
+
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      #birthdayName {
+        color: #fff700;
+
+        font-size: 42px;
+
+        text-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+      }
+
+      /* Message */
+
+      .message {
+        font-size: 20px;
+
+        line-height: 1.7;
+
+        margin-top: 20px;
+      }
+
+      .message span {
+        font-size: 28px;
+      }
+
+      /* From */
+
+      .from {
+        margin-top: 25px;
+
+        font-size: 18px;
+
+        opacity: 0.95;
+      }
+
+      /* Button */
+
+      .gift-button {
+        margin-top: 30px;
+
+        padding: 14px 28px;
+
+        border: none;
+
+        border-radius: 30px;
+
+        background: white;
+
+        color: #ff4f81;
+
+        font-size: 17px;
+
+        font-weight: bold;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .gift-button:hover {
+        transform: scale(1.08);
+
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Balloons */
+
+      .balloon {
+        position: absolute;
+
+        bottom: -150px;
+
+        font-size: 70px;
+
+        animation: balloonUp 10s linear infinite;
+
+        z-index: 2;
+      }
+
+      .balloon1 {
+        left: 5%;
+        animation-delay: 0s;
+      }
+
+      .balloon2 {
+        left: 25%;
+        animation-delay: 3s;
+      }
+
+      .balloon3 {
+        left: 50%;
+        animation-delay: 1s;
+      }
+
+      .balloon4 {
+        left: 75%;
+        animation-delay: 4s;
+      }
+
+      .balloon5 {
+        left: 90%;
+        animation-delay: 2s;
+      }
+
+      @keyframes balloonUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-120vh) rotate(20deg);
+
+          opacity: 0;
+        }
+      }
+
+      /* Hearts */
+
+      .heart {
+        position: absolute;
+
+        bottom: -50px;
+
+        font-size: 25px;
+
+        animation: heartUp 6s linear infinite;
+
+        z-index: 1;
+      }
+
+      @keyframes heartUp {
+        0% {
+          transform: translateY(0) scale(1);
+
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-110vh) scale(1.5);
+
+          opacity: 0;
+        }
+      }
+
+      /* Fireworks */
+
+      .firework {
+        position: absolute;
+
+        width: 8px;
+
+        height: 8px;
+
+        border-radius: 50%;
+
+        background: white;
+
+        animation: firework 1.5s ease-out forwards;
+      }
+
+      @keyframes firework {
+        0% {
+          transform: scale(1);
+
+          opacity: 1;
+        }
+
+        100% {
+          transform: scale(20);
+
+          opacity: 0;
+        }
+      }
+
+      /* Mobile */
+
+      @media (max-width: 600px) {
+        .card {
+          padding: 30px 20px;
+        }
+
+        .cake {
+          font-size: 70px;
+        }
+
+        h1 {
+          font-size: 32px;
+        }
+
+        #birthdayName {
+          font-size: 30px;
+        }
+
+        .message {
+          font-size: 17px;
+        }
+      }
+      /* Birthday Photo */
+
+      .photo-container {
+        margin: 20px auto;
+        width: 180px;
+        height: 180px;
+      }
+
+      .photo-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        border-radius: 50%;
+
+        border: 5px solid white;
+
+        box-shadow:
+          0 0 25px rgba(255, 255, 255, 0.7),
+          0 10px 30px rgba(0, 0, 0, 0.3);
+
+        animation: photoGlow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes photoGlow {
+        from {
+          transform: scale(1);
+          box-shadow:
+            0 0 20px rgba(255, 255, 255, 0.5),
+            0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        to {
+          transform: scale(1.05);
+          box-shadow:
+            0 0 35px rgba(255, 255, 255, 0.9),
+            0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Balloons -->
+
+    <div class="balloon balloon1">🎈</div>
+
+    <div class="balloon balloon2">🎈</div>
+
+    <div class="balloon balloon3">🎈</div>
+
+    <div class="balloon balloon4">🎈</div>
+
+    <div class="balloon balloon5">🎈</div>
+
+    <!-- Birthday Card -->
+
+    <div class="card">
+      <div class="cake">🎂</div>
+
+      <h1>Happy Birthday</h1>
+
+      <div class="photo-container">
+        <img src="Aeli.jpg.jpeg" alt="Birthday Person" />
+      </div>
+
+      <h1 id="birthdayName">Dear Friend 🎉</h1>
+
+      <div class="message">
+        Wishing you a very
+        <strong>Happy Birthday! 🥳</strong>
+
+        <br /><br />
+
+        May your special day be filled with
+        <span>❤️</span>
+        love, happiness, laughter and beautiful memories.
+
+        <br /><br />
+
+        May all your dreams come true and may this new year of your life bring
+        you success, peace and endless happiness. ✨
+      </div>
+
+      <div class="from">
+        With lots of love ❤️
+
+        <br />
+
+        <strong> From Your Special Someone </strong>
+      </div>
+
+      <button class="gift-button" onclick="showSurprise()">
+        🎁 Open Your Surprise
+      </button>
+    </div>
+
+    <script>
+      /* =========================
+           GET NAME FROM URL
+        ========================= */
+
+      const urlParams = new URLSearchParams(window.location.search);
+
+      const name = urlParams.get("name");
+
+      if (name) {
+        document.getElementById("birthdayName").textContent =
+          "Dear " + name + " 🎉";
+      }
+
+      /* =========================
+           CREATE FLOATING HEARTS
+        ========================= */
+
+      function createHeart() {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }
+
+      setInterval(createHeart, 500);
+
+      /* =========================
+           FIREWORKS
+        ========================= */
+
+      function createFirework() {
+        const firework = document.createElement("div");
+
+        firework.className = "firework";
+
+        firework.style.left = Math.random() * 100 + "vw";
+
+        firework.style.top = Math.random() * 70 + "vh";
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 1500);
+      }
+
+      setInterval(createFirework, 1200);
+
+      /* =========================
+           SURPRISE BUTTON
+        ========================= */
+
+      function showSurprise() {
+        alert(
+          "🎉 Surprise! 🎉\n\n" +
+            "You are an amazing person! ❤️\n\n" +
+            "May you always keep smiling! 😊",
+        );
+      }
+    </script>
+  </body>
+</html>
